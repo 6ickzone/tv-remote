@@ -53,6 +53,44 @@ document.querySelectorAll('[data-k]').forEach((b) => {
   b.addEventListener('click', (e) => { if (e.detail === 0) send(); });                          // keyboard activation
   b.addEventListener('contextmenu', (e) => e.preventDefault());
 });
+// ---------- the middle's other kind: a touchpad, as the phone app's (RemoteScreen.kt touchpad()) ----------
+// A swipe sends arrow keys every 20 px, a tap is OK, a two-finger tap Back. "mid" is the phone app's own pref for it.
+{
+  const pad = $('#tpad'), pick = $('#midpick'), dpad = $('.rc .dpad');
+  const setMid = (m, save) => {
+    const touch = m === 'touch';
+    put(pad, 'hidden', !touch); put(dpad, 'hidden', touch);
+    pick.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.mid === m));
+    if (save) try { localStorage.setItem('mid', m); } catch {}
+  };
+  const saved = (() => { try { return localStorage.getItem('mid'); } catch { return null; } })();
+  setMid(saved === 'touch' ? 'touch' : 'arrows', false);
+  pick.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { setMid(b.dataset.mid, true); buzz(); } });
+  const STEP = 20;                                  // px of finger travel per arrow key: the phone's 20 dp
+  const ids = new Set();
+  let ax = 0, ay = 0, moved = false, fingers = 0, downAt = 0, sent = Promise.resolve();
+  const sendKey = (key) => { sent = sent.then(() => api('/api/key', { key })).catch(() => {}); };
+  const feel = () => { pad.classList.add('held'); setTimeout(() => pad.classList.remove('held'), 120); };
+  pad.addEventListener('pointerdown', (e) => {
+    if (e.button || !can('control')) return;
+    e.preventDefault(); try { pad.setPointerCapture(e.pointerId); } catch {}   // the page must not scroll under the finger
+    ids.add(e.pointerId);
+    if (ids.size === 1) { ax = e.clientX; ay = e.clientY; moved = false; fingers = 1; downAt = Date.now(); }
+    else fingers = Math.max(fingers, ids.size);
+  });
+  pad.addEventListener('pointermove', (e) => {
+    if (!ids.has(e.pointerId) || ids.size !== 1) return;
+    while (Math.abs(e.clientX - ax) >= STEP) { const right = e.clientX > ax; sendKey(right ? 'RIGHT' : 'LEFT'); ax += right ? STEP : -STEP; moved = true; }
+    while (Math.abs(e.clientY - ay) >= STEP) { const down = e.clientY > ay; sendKey(down ? 'DOWN' : 'UP'); ay += down ? STEP : -STEP; moved = true; }
+    if (moved) feel();
+  });
+  const lift = (e) => {
+    if (!ids.delete(e.pointerId) || ids.size) return;                 // a finger still down: no tap yet
+    if (!moved && Date.now() - downAt < 400) { sendKey(fingers >= 2 ? 'BACK' : 'OK'); feel(); buzz(); }
+    fingers = 0;
+  };
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((ev) => pad.addEventListener(ev, lift));
+}
 function normalizeLink(v) {
   v = v.trim(); if (!v) return '';
   if (/^[a-z][a-z0-9+.-]*:\/\//i.test(v)) return v;

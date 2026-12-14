@@ -4,6 +4,11 @@ Ba số phiên bản, mỗi số chỉ tăng khi phần của nó đổi: `VERSI
 
 Three version numbers, each bumped only when its own part changes: `VERSION` (the release and the computer app), `app/android/VERSION` (phone app), `app/tv/VERSION` (TV app). Releases with the install files are on the [Releases](https://github.com/HoangTran0410/tv-remote/releases) page; the apps check there for updates.
 
+## Unreleased
+
+- A new logo: a flat blue tile with a simple white remote, on every app icon, the TV Setup tile and the desktop app's icon. Drawn by `dev/gen/logo.py`.
+- The web remote (the TV web page and the computer app) gets the phone app's **Touchpad** mode: two chips under the D-pad pick Arrow keys or Touchpad. On the pad a swipe sends arrow keys (every 20 px), a tap is OK and a two-finger tap is Back; the choice is remembered.
+
 ## 0.63.2 - 2026-12-13
 
 Web 0.63.2 · Phone app 0.60.2 · TV app 0.61.2 · TV Home 0.38.2 · TV Channels 0.28.2 · TV Games 0.28.2 · TV Apps 0.12.2

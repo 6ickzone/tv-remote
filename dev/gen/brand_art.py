@@ -21,7 +21,6 @@ APPS = {                                                             # name, the
     "voice": ("Voice", (239, 68, 68), (190, 24, 93)),               # TV Setup Voice (app/tvvoice): its tile in TV Setup's More TV apps row
     "keys": ("Keys", (14, 165, 233), (29, 78, 216)),                # TV Setup Keys (app/tvkeys): TV Setup's blue, lighter at the corner
 }
-BOLT = (255, 200, 61)                                                # TV Setup's bolt keeps the logo's yellow
 
 
 def tile(w, h, r, a, b):
@@ -51,9 +50,14 @@ def line(d, pts, lw):                                                # round joi
 def glyph(kind, d, cx, cy, s, mid):
     """[kind]'s mark centred at (cx, cy), s = its width; [mid] the tile's middle hue (the holes in a filled mark)."""
     lw = max(2, int(s * 0.075))
-    if kind == "tv":                                                 # a bolt, filled: the logo's shape
-        p = [(0.10, -0.50), (-0.30, 0.06), (-0.02, 0.06), (-0.12, 0.50), (0.30, -0.08), (0.02, -0.08)]
-        d.polygon([(cx + x * s, cy + y * s) for x, y in p], fill=BOLT)
+    if kind == "tv":                                                 # the logo's remote (dev/gen/logo.py), white on the tile
+        s = s * 1.15
+        w, h = s * 0.58, s
+        x0, y0 = cx - w / 2, cy - h / 2
+        d.rounded_rectangle((x0, y0, x0 + w, y0 + h), s * 0.17, fill="white")
+        r = s * 0.085
+        by = y0 + h * 0.30
+        d.ellipse((cx - r, by - r, cx + r, by + r), fill=mid)
     elif kind == "home":                                             # a house: roof, walls, a door
         w, h = s * 0.80, s * 0.48
         x0, x1, base = cx - w / 2, cx + w / 2, cy + s * 0.36

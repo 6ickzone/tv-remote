@@ -44,6 +44,13 @@
 .dpad .right { right:2%; top:33%; }
 .dpad .ok { top:31%; left:31%; width:38%; height:38%; background:var(--accent); color:var(--accent-ink); font-size:17px; font-weight:700; box-shadow:0 4px 14px rgba(0,0,0,.25); }
 .dpad .ok:hover { background:var(--accent); color:var(--accent-ink); filter:brightness(1.08); }
+/* the middle's other kind (js/remote.js setMid): a touchpad, as the phone app has; a swipe sends arrow keys, a tap OK,
+   two fingers Back. Chips pick it, and the choice is kept for the next visit. */
+.midpick { margin-top:-6px; }        /* a choice about the middle, 10px under it, not the card's 16px between parts */
+.tpad { width:min(218px, 63vw); aspect-ratio:1; border-radius:50%; background:var(--btn); border:1px solid var(--line); box-shadow:inset 0 2px 12px rgba(0,0,0,.18); display:grid; place-items:center; padding:0 22px; text-align:center; touch-action:none; user-select:none; -webkit-user-select:none; cursor:pointer; flex:none; }
+.tpad[hidden] { display:none; }
+.tpad .note { margin:0; pointer-events:none; }
+.tpad.held { background:var(--btn-hi); }
 .rc .vol { width:100%; margin-top:0; }
 .cluster { display:grid; grid-template-columns:1fr 2.4fr 1fr; gap:10px; width:100%; max-width:300px; align-items:stretch; }
 .cluster .mid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
