@@ -1,14 +1,17 @@
-# The phone app (app/android): builds tv-remote.apk and attaches it to the "android-latest" release, so
-# /releases/download/android-latest/tv-remote.apk always has the APK from main. The APK is never committed.
-# Signing: app/android/signing.jks is git-ignored. Put it in the repo secret ANDROID_KEYSTORE_BASE64 (base64 of
-# the file) to sign every build with the same key (updates install over the app already on the phone);
-# without the secret, build.sh makes a new key on each run and the APK cannot update an installed copy.
+# The phone app (app/android) and TV Setup (app/tvsetup): build tv-remote.apk and tv-setup.apk and attach them to
+# the "android-latest" release, so /releases/download/android-latest/<name>.apk always has the APKs from main.
+# The APKs are never committed.
+# Signing: app/android/signing.jks and app/tvsetup/signing.jks are git-ignored. Put them in the repo secrets
+# ANDROID_KEYSTORE_BASE64 and TVSETUP_KEYSTORE_BASE64 (base64 of each file) to sign every build with the same key
+# (updates install over the app already on the phone/TV). The build fails when ANDROID_KEYSTORE_BASE64 is missing:
+# without it build.sh makes a new key on each run and the APK cannot update an installed copy.
 name: android
 on:
   push:
     branches: [main]
     paths:
       - "app/android/**"
+      - "app/tvsetup/**"
       - "app/shared/**"
       - "app/gradle/**"
       - ".github/workflows/android.yml"
@@ -28,14 +31,24 @@ jobs:
           yes | "$sdk" --licenses >/dev/null 2>&1 || true
           "$sdk" "platforms;android-35" "build-tools;35.0.0" >/dev/null
       - name: signing key
-        env: { KEY: "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" }
-        run: if [ -n "$KEY" ]; then echo "$KEY" | base64 -d > app/android/signing.jks; fi
+        env:
+          KEY: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          TVSETUP_KEY: ${{ secrets.TVSETUP_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$KEY" ]; then
+            echo "::error::Repo secret ANDROID_KEYSTORE_BASE64 is not set (base64 of app/android/signing.jks). Add it in Settings -> Secrets and variables -> Actions."
+            exit 1
+          fi
+          echo "$KEY" | base64 -d > app/android/signing.jks
+          if [ -n "$TVSETUP_KEY" ]; then echo "$TVSETUP_KEY" | base64 -d > app/tvsetup/signing.jks; fi
       - name: build
-        run: app/android/build.sh
+        run: |
+          app/android/build.sh
+          app/tvsetup/build.sh
       - name: release
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           tag=android-latest
           gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --target "${{ github.sha }}" \
-            --title "Android APK (latest)" --notes "tv-remote.apk built from main (${{ github.sha }})." --latest
-          gh release upload "$tag" app/android/build/tv-remote.apk --clobber
+            --title "Android APK (latest)" --notes "tv-remote.apk and tv-setup.apk built from main (${{ github.sha }})." --latest
+          gh release upload "$tag" app/android/build/tv-remote.apk app/tvsetup/build/tv-setup.apk --clobber
