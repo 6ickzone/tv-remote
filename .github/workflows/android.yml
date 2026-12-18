@@ -1,10 +1,9 @@
 # The phone app (app/android) and TV Setup (app/tvsetup): build tv-remote.apk and tv-setup.apk and attach them to
 # the "android-latest" release, so /releases/download/android-latest/<name>.apk always has the APKs from main.
 # The APKs are never committed.
-# Signing: app/android/signing.jks and app/tvsetup/signing.jks are git-ignored. Put them in the repo secrets
-# ANDROID_KEYSTORE_BASE64 and TVSETUP_KEYSTORE_BASE64 (base64 of each file) to sign every build with the same key
-# (updates install over the app already on the phone/TV). The build fails when ANDROID_KEYSTORE_BASE64 is missing:
-# without it build.sh makes a new key on each run and the APK cannot update an installed copy.
+# Signing: app/android/signing.jks and app/tvsetup/signing.jks are git-ignored. If the repo secrets
+# ANDROID_KEYSTORE_BASE64 and TVSETUP_KEYSTORE_BASE64 are set (base64 of each file), every build uses that key and
+# updates install over the app already on the phone/TV. Without them, build.sh makes a new key on each run.
 name: android
 on:
   push:
@@ -35,11 +34,7 @@ jobs:
           KEY: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           TVSETUP_KEY: ${{ secrets.TVSETUP_KEYSTORE_BASE64 }}
         run: |
-          if [ -z "$KEY" ]; then
-            echo "::error::Repo secret ANDROID_KEYSTORE_BASE64 is not set (base64 of app/android/signing.jks). Add it in Settings -> Secrets and variables -> Actions."
-            exit 1
-          fi
-          echo "$KEY" | base64 -d > app/android/signing.jks
+          if [ -n "$KEY" ]; then echo "$KEY" | base64 -d > app/android/signing.jks; fi
           if [ -n "$TVSETUP_KEY" ]; then echo "$TVSETUP_KEY" | base64 -d > app/tvsetup/signing.jks; fi
       - name: build
         run: |
