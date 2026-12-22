@@ -64,14 +64,14 @@ jobs:
         run: |
           set -x
           pkg="$PWD/app/desktop/build/package"; a=$(cd "$pkg" && ls TV-Remote-*); n=$a; [ "$RUNNER_OS" = macOS ] && n=TV-Remote-mac.zip; v=$(cat VERSION); top="${{ matrix.app }}"; top="${top%%/*}"
-          srv=upd/serve; mkdir -p $srv/repos/HoangTran0410/tv-remote/releases upd/apps
+          srv=upd/serve; mkdir -p $srv/repos/6ickzone/tv-remote/releases upd/apps
           cp "$pkg/$a" "$srv/$n"                                       # under the name Updater.kt asks for
           key=$(java dev/release/Sign.java new upd/test.pem)                   # a throwaway key: the real ones never come to GitHub
           (cd $srv && { sha256sum "$n" 2>/dev/null || shasum -a 256 "$n"; } > SHA256SUMS) && java dev/release/Sign.java sign upd/test.pem $srv/SHA256SUMS
           echo "{\"web\": \"$v\"}" > $srv/versions.json
           echo "{\"tag_name\": \"v$v\", \"body\": \"\", \"assets\": [{\"name\": \"$n\", \"browser_download_url\": \"http://127.0.0.1:8099/$n\"},
             {\"name\": \"versions.json\", \"browser_download_url\": \"http://127.0.0.1:8099/versions.json\"},
-            {\"name\": \"SHA256SUMS\", \"browser_download_url\": \"http://127.0.0.1:8099/SHA256SUMS\"}, {\"name\": \"SHA256SUMS.sig\", \"browser_download_url\": \"http://127.0.0.1:8099/SHA256SUMS.sig\"}]}" > $srv/repos/HoangTran0410/tv-remote/releases/latest
+            {\"name\": \"SHA256SUMS\", \"browser_download_url\": \"http://127.0.0.1:8099/SHA256SUMS\"}, {\"name\": \"SHA256SUMS.sig\", \"browser_download_url\": \"http://127.0.0.1:8099/SHA256SUMS.sig\"}]}" > $srv/repos/6ickzone/tv-remote/releases/latest
           py=python3; [ "$RUNNER_OS" = Windows ] && py=python
           (cd $srv && $py -m http.server 8099 --bind 127.0.0.1 >/dev/null 2>&1 &)
           for i in $(seq 20); do curl -sf http://127.0.0.1:8099/versions.json && break; sleep 0.5; done

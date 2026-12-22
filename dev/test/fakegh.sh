@@ -8,7 +8,7 @@ set -e
 cd "$(dirname "$0")/../.."
 APK=${1:?usage: dev/test/fakegh.sh <tv-home.apk> <version>}; VER=${2:?which version?}
 C=.cache/fakegh; R=$C/www; KEYF=$C/test-key.pem; U=http://127.0.0.1:8099
-rm -rf "$R"; mkdir -p "$R/repos/HoangTran0410/tv-remote/releases" "$R/launchers"
+rm -rf "$R"; mkdir -p "$R/repos/6ickzone/tv-remote/releases" "$R/launchers"
 [ -f "$KEYF" ] || java dev/release/Sign.java new "$KEYF" > "$C/test-pub.txt"
 cp "$APK" "$R/tv-home.apk"
 echo "{\"home\": \"$VER\"}" > "$R/versions.json"
@@ -16,7 +16,7 @@ echo "{\"home\": \"$VER\"}" > "$R/versions.json"
 java dev/release/Sign.java sign "$KEYF" "$R/SHA256SUMS"
 a() { echo "{\"name\": \"$1\", \"browser_download_url\": \"$U/$1\"}"; }
 echo "{\"tag_name\": \"v9.9.9\", \"body\": \"\", \"assets\": [$(a tv-home.apk), $(a versions.json), $(a SHA256SUMS), $(a SHA256SUMS.sig)]}" \
-  > "$R/repos/HoangTran0410/tv-remote/releases/latest"
+  > "$R/repos/6ickzone/tv-remote/releases/latest"
 cp docs/launchers/* "$R/launchers/"
 echo "TVR_RELEASES=$U TVR_RELEASE_KEY=$(cat "$C/test-pub.txt") TVR_LAUNCHERS=$U/launchers/ app/desktop/build/install/desktop/bin/desktop --port 8769"
 cd "$R" && exec python3 -m http.server 8099 --bind 127.0.0.1

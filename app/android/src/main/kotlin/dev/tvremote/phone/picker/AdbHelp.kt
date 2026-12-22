@@ -102,7 +102,7 @@ internal fun MainActivity.installSetupDirect() {
     box.setCanceledOnTouchOutside(false)
     Thread {
         try {
-            a.launch("https://github.com/hoangtran0410/tv-remote/releases/latest/download/tv-setup.apk")
+            a.launch("https://github.com/6ickzone/tv-remote/releases/latest/download/tv-setup.apk")
             for (press in 0 until 3) {                                // "Open with": OK takes what is offered
                 Thread.sleep(1500)
                 if (a.app != "android" || answered) break
@@ -211,7 +211,7 @@ private fun MainActivity.byHand(app: DlApp) = if (app === SETUP_APP) installSetu
 internal fun MainActivity.installSetup(app: DlApp = SETUP_APP) {
     val a = basic ?: return
     if (!tvFree()) return
-    val link = "github.com/hoangtran0410/tv-remote/releases/latest/download/tv-setup.apk"
+    val link = "github.com/6ickzone/tv-remote/releases/latest/download/tv-setup.apk"
     val dl = "com.esaba.downloader"
     var stop = false
     var installed = false                                         // the person says the TV has finished installing Downloader
@@ -348,7 +348,7 @@ internal fun MainActivity.downloaderGo(a: dev.tvremote.core.remote.Remote, link:
 
 /** The same, one step at a time, for when the automatic run loses its way. */
 internal fun MainActivity.installSetupByHand() {
-    val link = "github.com/hoangtran0410/tv-remote/releases/latest/download/tv-setup.apk"
+    val link = "github.com/6ickzone/tv-remote/releases/latest/download/tv-setup.apk"
     menu(T("setup.install_setup_title"), -1, listOf(
         Triple(T("adb_help.1_open_downloader_on"), T("adb_help.not_there_install_it")) {
             basic?.let { b -> tvJob { openOnTv(b, "com.esaba.downloader") { false } } }

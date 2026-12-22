@@ -126,7 +126,7 @@ class Phrases(json: String) {
  */
 object VoicePhrases {
     const val NAME = "voice/phrases.json"
-    private val BASES = listOf("https://tvremote.pages.dev/voice/", "https://raw.githubusercontent.com/HoangTran0410/tv-remote/main/docs/voice/")
+    private val BASES = listOf("https://tvremote.pages.dev/voice/", "https://raw.githubusercontent.com/6ickzone/tv-remote/main/docs/voice/")
     private const val DAY = 24 * 3600_000L
     @Volatile private var bytes: ByteArray? = null
     @Volatile private var started = false

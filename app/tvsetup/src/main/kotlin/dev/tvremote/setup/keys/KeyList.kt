@@ -11,7 +11,7 @@ import org.json.JSONObject
  * An entry only picks one of [KeyFix]'s own actions for a key on a model; navigation, volume and power keys are never taken ([NEVER]).
  */
 object KeyList {
-    private val BASES = listOf("https://tvremote.pages.dev/setup/", "https://raw.githubusercontent.com/HoangTran0410/tv-remote/main/docs/setup/")
+    private val BASES = listOf("https://tvremote.pages.dev/setup/", "https://raw.githubusercontent.com/6ickzone/tv-remote/main/docs/setup/")
     private const val NAME = "keys.json"
     private const val DAY = 24 * 3600_000L
     private val ACTS = setOf(KeyFix.INPUT, KeyFix.HOME, KeyFix.SETTINGS, KeyFix.APP)

@@ -184,7 +184,7 @@ object Bloat {
      */
     class Extra(val suggest: Map<String, String>, val drop: Set<String>, val keep: List<Regex>, val factory: List<Regex>)
 
-    var bases = listOf("https://tvremote.pages.dev/optimize/", "https://raw.githubusercontent.com/HoangTran0410/tv-remote/main/docs/optimize/")
+    var bases = listOf("https://tvremote.pages.dev/optimize/", "https://raw.githubusercontent.com/6ickzone/tv-remote/main/docs/optimize/")
     /** A list to read instead of the site's (tests): TVR_BLOAT. Still signature-checked. */
     @Volatile var testBase: String? = System.getenv("TVR_BLOAT")?.trim()?.takeIf { it.isNotEmpty() }?.let { if (it.endsWith("/")) it else "$it/" }
     @Volatile var extra: Extra? = null; private set

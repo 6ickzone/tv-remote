@@ -23,7 +23,7 @@ object Launchers {
     val KEYS = SignedList.KEYS
     var testKeys = emptyList<String>()                            // tests / a local list only: a key made for them
     /** The site first, the repository's own copy if the site fails. TVR_LAUNCHERS (computer) or the apps' override file: a test list. */
-    var bases = listOf("https://tvremote.pages.dev/launchers/", "https://raw.githubusercontent.com/HoangTran0410/tv-remote/main/docs/launchers/")
+    var bases = listOf("https://tvremote.pages.dev/launchers/", "https://raw.githubusercontent.com/6ickzone/tv-remote/main/docs/launchers/")
     /** A list to read instead of the site's, for trying the gallery before a list is published: TVR_LAUNCHERS (computer) or [useTestFile]. Still signature-checked. */
     @Volatile var testBase: String? = System.getenv("TVR_LAUNCHERS")?.trim()?.takeIf { it.isNotEmpty() }?.let { if (it.endsWith("/")) it else "$it/" }
     /** The apps (no environment): `launchers-url.txt` in the app's own files folder, if someone put one there. */

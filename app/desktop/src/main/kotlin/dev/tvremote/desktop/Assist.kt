@@ -169,7 +169,7 @@ class Assist(private val cur: () -> Session) {
         val APPS = setOf("setup", "home")
         val HOME = Regex("launcher|\\.home\\b|tvhome", RegexOption.IGNORE_CASE)   // the TV's home screens (Google TV, Android TV, makers')
         const val DOWNLOADER = "com.esaba.downloader"
-        const val SETUP_APK = "https://github.com/hoangtran0410/tv-remote/releases/latest/download/tv-setup.apk"
+        const val SETUP_APK = "https://github.com/6ickzone/tv-remote/releases/latest/download/tv-setup.apk"
         val PKG = dev.tvremote.core.adb.Pkg.RE
     }
 }

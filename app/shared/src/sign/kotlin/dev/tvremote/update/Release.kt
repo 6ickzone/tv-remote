@@ -49,7 +49,7 @@ class Release private constructor(val version: String, val url: String, val note
     }
 
     companion object {
-        const val REPO = "HoangTran0410/tv-remote"
+        const val REPO = "6ickzone/tv-remote"
         /** The keys a release's SHA256SUMS may be signed with (raw Ed25519 public keys): the one in use, and a spare kept
          *  apart from it, so losing one does not leave every installed app refusing updates. */
         val KEYS = listOf(

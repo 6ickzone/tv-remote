@@ -9,7 +9,7 @@ import java.io.File
  * in the APK. A list that is not signed by the project, or that holds no theme, is ignored ([HomeConfig.parseReady] cleans each look).
  */
 object Themes {
-    private val BASES = listOf("https://tvremote.pages.dev/home/", "https://raw.githubusercontent.com/HoangTran0410/tv-remote/main/docs/home/")
+    private val BASES = listOf("https://tvremote.pages.dev/home/", "https://raw.githubusercontent.com/6ickzone/tv-remote/main/docs/home/")
     private const val DAY = 24 * 3600_000L
     private const val NAME = "themes.json"
     /** The rev of the list in use: the previews' cache is keyed by it, so a new list draws them again. */

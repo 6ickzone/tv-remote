@@ -1,6 +1,6 @@
 // Auto tab: TV Setup's sleep timer, bedtime and daily app limits (they run on the TV itself, see app/tvsetup .../Rules.kt),
 // and scenes, one button that does several things (each remote keeps its own list, see Scenes.kt).
-const SETUP_APK = 'https://github.com/HoangTran0410/tv-remote/releases/latest/download/tv-setup.apk';
+const SETUP_APK = 'https://github.com/6ickzone/tv-remote/releases/latest/download/tv-setup.apk';
 let RULES = null, rulesSkew = 0, rulesBusy = false, rulesGen = 0, rulesFor = '';                                      // rulesGen: an answer from the old TV is dropped
 const pad2 = (n) => String(n).padStart(2, '0');
 // the TV's time zone minus this device's at the moment t (ms), 0 when unknown: bedtime, schedules and "23:30" go by the TV's clock

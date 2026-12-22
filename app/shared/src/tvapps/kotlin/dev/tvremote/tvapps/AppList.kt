@@ -18,7 +18,7 @@ import java.net.URL
 object AppList {
     // TVR_TVAPPS (computer): a list to try before it is published, e.g. http://127.0.0.1:8000/apps/ (still signature-checked)
     var bases = System.getenv("TVR_TVAPPS")?.trim()?.takeIf { it.isNotEmpty() }?.let { listOf(if (it.endsWith("/")) it else "$it/") }
-        ?: listOf("https://tvremote.pages.dev/apps/", "https://raw.githubusercontent.com/HoangTran0410/tv-remote/main/docs/apps/")
+        ?: listOf("https://tvremote.pages.dev/apps/", "https://raw.githubusercontent.com/6ickzone/tv-remote/main/docs/apps/")
     var keys = SignedList.KEYS                                        // tests: a key made for them
     const val NAME = "apps.json"
     private const val MAX = 1 shl 20

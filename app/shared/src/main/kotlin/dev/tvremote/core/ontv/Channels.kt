@@ -86,7 +86,7 @@ object Channels {
         return cats[cc]?.second ?: JSONObject()
     }
     private val cats = java.util.concurrent.ConcurrentHashMap<String, Pair<Long, JSONObject>>()
-    private val CATS = listOf("https://tvremote.pages.dev/channels/categories/", "https://raw.githubusercontent.com/HoangTran0410/tv-remote/main/docs/channels/categories/")   // Providers.BASES
+    private val CATS = listOf("https://tvremote.pages.dev/channels/categories/", "https://raw.githubusercontent.com/6ickzone/tv-remote/main/docs/channels/categories/")   // Providers.BASES
     private const val IPTV = "https://iptv-org.github.io"
 
     private fun fetch(url: String): java.io.InputStream = (java.net.URL(url).openConnection() as java.net.HttpURLConnection).run {

@@ -12,7 +12,7 @@ import java.security.MessageDigest
  * ([Home.photo]): the TV never reaches the Internet for it, and nothing comes from a place the signed list does not name.
  */
 object Wallpapers {
-    var bases = listOf("https://tvremote.pages.dev/home/", "https://raw.githubusercontent.com/HoangTran0410/tv-remote/main/docs/home/")
+    var bases = listOf("https://tvremote.pages.dev/home/", "https://raw.githubusercontent.com/6ickzone/tv-remote/main/docs/home/")
     /** A list to read instead of the site's (tests, or before it is published): TVR_WALLPAPERS. Still signature-checked. */
     @Volatile var testBase: String? = System.getenv("TVR_WALLPAPERS")?.trim()?.takeIf { it.isNotEmpty() }?.let { if (it.endsWith("/")) it else "$it/" }
     private val NAME = Regex("[a-z0-9][a-z0-9-]*\\.jpg")

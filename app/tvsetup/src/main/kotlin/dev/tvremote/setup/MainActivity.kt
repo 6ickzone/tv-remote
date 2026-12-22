@@ -970,7 +970,7 @@ class MainActivity : Activity() {
         ecoAsked = now
         Thread {
             try {
-                val c = java.net.URL("https://github.com/HoangTran0410/tv-remote/releases/latest/download/versions.json").openConnection() as java.net.HttpURLConnection
+                val c = java.net.URL("https://github.com/6ickzone/tv-remote/releases/latest/download/versions.json").openConnection() as java.net.HttpURLConnection
                 c.connectTimeout = 8000; c.readTimeout = 8000; c.instanceFollowRedirects = true
                 val o = try { if (c.responseCode == 200) org.json.JSONObject(c.inputStream.bufferedReader().use { it.readText().take(4096) }) else null } finally { c.disconnect() }
                 if (o != null) { ecoLatest = o; ui { if (!isFinishing) { eco.forEach { it.paint() } } } }

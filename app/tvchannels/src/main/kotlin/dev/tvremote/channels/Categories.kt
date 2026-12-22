@@ -17,7 +17,7 @@ import org.json.JSONObject
  * Pure but for [current] / [refresh], so the matching is unit-tested (CategoriesTest, with the cases the web page shares).
  */
 object Categories {
-    private val BASES = listOf("https://tvremote.pages.dev/channels/categories/", "https://raw.githubusercontent.com/HoangTran0410/tv-remote/main/docs/channels/categories/")
+    private val BASES = listOf("https://tvremote.pages.dev/channels/categories/", "https://raw.githubusercontent.com/6ickzone/tv-remote/main/docs/channels/categories/")
     private const val DAY = 24 * 3600_000L
     private val TAIL = listOf("fhd", "uhd", "hd", "sd", "4k")                 // longest first: "fhd" before "hd"
 

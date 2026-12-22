@@ -13,7 +13,7 @@ import java.io.File
  * games), "homebrew" (free ROMs), "layouts" (pad overrides, served to the phones at /layouts.json).
  */
 object Catalog {
-    private val BASES = listOf("https://tvremote.pages.dev/games/", "https://raw.githubusercontent.com/HoangTran0410/tv-remote/main/docs/games/")
+    private val BASES = listOf("https://tvremote.pages.dev/games/", "https://raw.githubusercontent.com/6ickzone/tv-remote/main/docs/games/")
     private const val DAY = 24 * 3600_000L
 
     /** Debug builds only: another address and key to test with (`--es cat_base http://10.0.2.2:8800/docs/games/ --es cat_key <hex>` on the library). */

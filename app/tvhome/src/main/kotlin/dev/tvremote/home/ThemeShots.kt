@@ -50,7 +50,7 @@ object ThemeShots {
             try {
                 val k = URL(r.thumb).openConnection() as HttpURLConnection
                 k.connectTimeout = 6000; k.readTimeout = 8000; k.instanceFollowRedirects = true
-                k.setRequestProperty("User-Agent", "TV-Home/1 (+https://github.com/HoangTran0410/tv-remote)")
+                k.setRequestProperty("User-Agent", "TV-Home/1 (+https://github.com/6ickzone/tv-remote)")
                 if (k.responseCode != 200) continue
                 val bytes = k.inputStream.use { s -> s.readNBytesCapped(300_000) } ?: continue
                 val b = BitmapFactory.decodeByteArray(bytes, 0, bytes.size) ?: continue

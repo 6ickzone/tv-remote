@@ -15,7 +15,7 @@ object Sources {
     class Feed(val id: String, val name: String, val lang: String, val url: String)
     class All(val rev: Long, val rates: Src?, val gold: List<Src>, val crypto: Src?, val news: List<Feed>, val fuel: List<Src> = emptyList())
 
-    private val BASES = listOf("https://tvremote.pages.dev/home/", "https://raw.githubusercontent.com/HoangTran0410/tv-remote/main/docs/home/")
+    private val BASES = listOf("https://tvremote.pages.dev/home/", "https://raw.githubusercontent.com/6ickzone/tv-remote/main/docs/home/")
     private const val NAME = "feeds.json"
     private const val DAY = 24 * 3600_000L
     private val KINDS = mapOf("rates" to setOf("vcb"), "gold" to setOf("btmc", "pnj"), "crypto" to setOf("binance"), "fuel" to setOf("saigonpetro", "webgia"))   // what Market.kt can read; an unknown kind is skipped

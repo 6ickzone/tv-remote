@@ -38,7 +38,7 @@ object Providers {
     /** Its result, or what it threw (as join did). */
     fun <T> join(t: java.util.concurrent.FutureTask<T>): T = try { t.get() } catch (e: java.util.concurrent.ExecutionException) { throw e.cause ?: e }
 
-    private val BASES = listOf("https://tvremote.pages.dev/channels/", "https://raw.githubusercontent.com/HoangTran0410/tv-remote/main/docs/channels/")
+    private val BASES = listOf("https://tvremote.pages.dev/channels/", "https://raw.githubusercontent.com/6ickzone/tv-remote/main/docs/channels/")
     private const val DAY = 24 * 3600_000L
 
     class Provider(val id: String, val kind: String, val name: String, val country: String, val first: Boolean, val o: JSONObject) {

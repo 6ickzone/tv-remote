@@ -18,7 +18,7 @@ import java.security.MessageDigest
 object Suggest {
     /** Their keys in Customize's wall tiles: never a [HomeConfig] wall, only a way to set "wall" + "wurl". */
     const val PREFIX = "sug:"
-    private val BASES = listOf("https://tvremote.pages.dev/home/", "https://raw.githubusercontent.com/HoangTran0410/tv-remote/main/docs/home/")
+    private val BASES = listOf("https://tvremote.pages.dev/home/", "https://raw.githubusercontent.com/6ickzone/tv-remote/main/docs/home/")
     private const val SITE = "https://tvremote.pages.dev/home/"
     private const val NAME = "wallpapers.json"
     private const val DAY = 24 * 3600_000L
