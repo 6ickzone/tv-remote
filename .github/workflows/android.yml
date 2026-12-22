@@ -36,10 +36,10 @@ jobs:
         run: |
           if [ -n "$KEY" ]; then echo "$KEY" | base64 -d > app/android/signing.jks; fi
           if [ -n "$TVSETUP_KEY" ]; then echo "$TVSETUP_KEY" | base64 -d > app/tvsetup/signing.jks; fi
-      - name: build
-        run: |
-          app/android/build.sh
-          app/tvsetup/build.sh
+      - name: build phone app
+        run: app/android/build.sh
+      - name: build TV Setup
+        run: app/tvsetup/build.sh
       - name: release
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
