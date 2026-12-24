@@ -6,6 +6,7 @@ Three version numbers, each bumped only when its own part changes: `VERSION` (th
 
 ## Unreleased
 
+- The phone app and TV Setup update from this repository's `android-latest` release: each build publishes `versions.json`, `SHA256SUMS` and `SHA256SUMS.sig` signed with a fixed Ed25519 key, and both APKs use fixed signing keys so an update installs over the installed app.
 - App updates and download links now use this repository (6ickzone/tv-remote) instead of HoangTran0410/tv-remote.
 - A new logo: a flat blue tile with a simple white remote, on every app icon, the TV Setup tile and the desktop app's icon. Drawn by `dev/gen/logo.py`.
 - The web remote (the TV web page and the computer app) gets the phone app's **Touchpad** mode: two chips under the D-pad pick Arrow keys or Touchpad. On the pad a swipe sends arrow keys (every 20 px), a tap is OK and a two-finger tap is Back; the choice is remembered.

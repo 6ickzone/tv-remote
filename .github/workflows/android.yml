@@ -1,9 +1,10 @@
 # The phone app (app/android) and TV Setup (app/tvsetup): build tv-remote.apk and tv-setup.apk and attach them to
 # the "android-latest" release, so /releases/download/android-latest/<name>.apk always has the APKs from main.
 # The APKs are never committed.
-# Signing: app/android/signing.jks and app/tvsetup/signing.jks are git-ignored. If the repo secrets
-# ANDROID_KEYSTORE_BASE64 and TVSETUP_KEYSTORE_BASE64 are set (base64 of each file), every build uses that key and
-# updates install over the app already on the phone/TV. Without them, build.sh makes a new key on each run.
+# Signing: app/android/signing.jks and app/tvsetup/signing.jks are git-ignored. The repo secrets
+# ANDROID_KEYSTORE_BASE64 and TVSETUP_KEYSTORE_BASE64 (base64 of each fixed file) make every build use the same key,
+# so updates install over the app already on the phone/TV. RELEASE_KEY (base64 of the Ed25519 PEM) signs
+# SHA256SUMS; its public half is in Release.KEYS. versions.json lists the app versions.
 name: android
 on:
   push:
@@ -29,21 +30,43 @@ jobs:
           sdk="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           yes | "$sdk" --licenses >/dev/null 2>&1 || true
           "$sdk" "platforms;android-35" "build-tools;35.0.0" >/dev/null
-      - name: signing key
+      - name: signing keys
         env:
           KEY: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           TVSETUP_KEY: ${{ secrets.TVSETUP_KEYSTORE_BASE64 }}
+          RELEASE_KEY: ${{ secrets.RELEASE_KEY }}
         run: |
-          if [ -n "$KEY" ]; then echo "$KEY" | base64 -d > app/android/signing.jks; fi
-          if [ -n "$TVSETUP_KEY" ]; then echo "$TVSETUP_KEY" | base64 -d > app/tvsetup/signing.jks; fi
+          if [ -z "$KEY" ] || [ -z "$TVSETUP_KEY" ] || [ -z "$RELEASE_KEY" ]; then
+            echo "missing repo secrets: ANDROID_KEYSTORE_BASE64, TVSETUP_KEYSTORE_BASE64, RELEASE_KEY" >&2
+            exit 1
+          fi
+          echo "$KEY" | base64 -d > app/android/signing.jks
+          echo "$TVSETUP_KEY" | base64 -d > app/tvsetup/signing.jks
+          echo "$RELEASE_KEY" | base64 -d > "$RUNNER_TEMP/release-key.pem"
       - name: build phone app
         run: app/android/build.sh
       - name: build TV Setup
         run: app/tvsetup/build.sh
+      - name: versions and signed checksums
+        run: |
+          out="$RUNNER_TEMP/update"
+          mkdir -p "$out"
+          cp app/android/build/tv-remote.apk app/tvsetup/build/tv-setup.apk "$out"/
+          av=$(cat app/android/VERSION); tv=$(cat app/tvsetup/VERSION)
+          printf '{"android": "%s", "tv": "%s"}\n' "$av" "$tv" > "$out/versions.json"
+          (cd "$out" && sha256sum tv-remote.apk tv-setup.apk versions.json > SHA256SUMS)
+          printf 'version android=%s tv=%s\n' "$av" "$tv" >> "$out/SHA256SUMS"
+          java dev/release/Sign.java sign "$RUNNER_TEMP/release-key.pem" "$out/SHA256SUMS"
+          cat "$out/versions.json" "$out/SHA256SUMS"
       - name: release
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           tag=android-latest
+          out="$RUNNER_TEMP/update"
           gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --target "${{ github.sha }}" \
             --title "Android APK (latest)" --notes "tv-remote.apk and tv-setup.apk built from main (${{ github.sha }})." --latest
-          gh release upload "$tag" app/android/build/tv-remote.apk app/tvsetup/build/tv-setup.apk --clobber
+          # no signature while the files are replaced: an update check during the upload offers nothing
+          gh release delete-asset "$tag" SHA256SUMS.sig --yes >/dev/null 2>&1 || true
+          gh release upload "$tag" "$out/tv-remote.apk" "$out/tv-setup.apk" "$out/versions.json" "$out/SHA256SUMS" "$out/SHA256SUMS.sig" --clobber
+          gh release edit "$tag" --latest >/dev/null
+          gh release view "$tag" --json assets -q '.assets[].name'

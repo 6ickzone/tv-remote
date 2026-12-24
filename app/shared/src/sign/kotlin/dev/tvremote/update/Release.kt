@@ -50,11 +50,10 @@ class Release private constructor(val version: String, val url: String, val note
 
     companion object {
         const val REPO = "6ickzone/tv-remote"
-        /** The keys a release's SHA256SUMS may be signed with (raw Ed25519 public keys): the one in use, and a spare kept
-         *  apart from it, so losing one does not leave every installed app refusing updates. */
+        /** The keys a release's SHA256SUMS may be signed with (raw Ed25519 public keys): this repository's fixed
+         *  release key. Its private half is the GitHub Actions secret RELEASE_KEY. */
         val KEYS = listOf(
-            "8bda551ed91896e42bafabe7cee2b95f8401e33da105b3a092c333db4dc96b3a",
-            "510ce48a7e710113b56e9c51c70ce3023be5188c722e4e304c159729481d9149",
+            "b34b1426be113005f7e14f756d2158418c2130646cec24830cc58d88d725b407",
         )
         const val MISMATCH = "update file does not match its signed checksum"   // Errors.say words it
         const val UNSIGNED = "update list not signed by this project"
